@@ -284,27 +284,67 @@ const waitIntro = (page) => page.waitForFunction(() => !document.body.classList.
   }));
   check('Mobile menu link closes menu and scrolls to section', Math.abs(afterNav.top) < 60 && !afterNav.menuVisible && !afterNav.locked, JSON.stringify(afterNav));
 
-  // Native facilities carousel
-  await page.evaluate(() => {
+  // Pinned horizontal facilities on mobile: vertical scroll drives the track
+  const facStart = await page.evaluate(() => {
     const s = document.getElementById('facilities');
     window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY);
+    return { y: Math.round(window.scrollY) };
   });
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1100);
   const fac1 = await page.evaluate(() => ({
     current: document.querySelector('[data-facilities-current]').textContent,
     hint: document.querySelector('.facilities__hint').textContent.trim(),
-    scrollable: document.querySelector('.facilities__viewport').scrollWidth > document.querySelector('.facilities__viewport').clientWidth,
+    pinTop: Math.round(document.querySelector('.facilities__pin').getBoundingClientRect().top),
+    pinH: Math.round(document.querySelector('.facilities__pin').getBoundingClientRect().height),
+    viewH: window.innerHeight,
+    spacer: Boolean(document.querySelector('#facilities .pin-spacer')),
   }));
-  await page.evaluate(() => {
-    const v = document.querySelector('.facilities__viewport');
-    v.scrollLeft = v.scrollWidth;
+  await page.evaluate(() => window.scrollTo(0, window.scrollY + window.innerHeight * 1.25));
+  await page.waitForTimeout(1500);
+  const fac2 = await page.evaluate(() => {
+    const m = new DOMMatrixReadOnly(getComputedStyle(document.querySelector('[data-facilities-track]')).transform);
+    return {
+      current: document.querySelector('[data-facilities-current]').textContent,
+      translateX: Math.round(m.m41),
+      pinTop: Math.round(document.querySelector('.facilities__pin').getBoundingClientRect().top),
+    };
   });
-  await page.waitForTimeout(600);
-  const fac2 = await page.evaluate(() => ({
-    current: document.querySelector('[data-facilities-current]').textContent,
-    progress: document.querySelector('[data-facilities-progress]').style.transform,
-  }));
-  check('Mobile facilities carousel is swipeable and updates counter', fac1.scrollable && fac1.current === '01' && fac2.current !== '01', `${JSON.stringify(fac1)} -> ${JSON.stringify(fac2)}`);
+  check(
+    'Mobile facilities pin and scroll horizontally with the page',
+    fac1.spacer && Math.abs(fac1.pinTop) <= 2 && Math.abs(fac1.pinH - fac1.viewH) <= 2 && fac1.current === '01' && fac2.current !== '01' && fac2.translateX < -200 && Math.abs(fac2.pinTop) <= 2,
+    `start@${facStart.y}: ${JSON.stringify(fac1)} -> ${JSON.stringify(fac2)}`
+  );
+
+  const facRange = await page.evaluate(() => {
+    const section = document.getElementById('facilities');
+    const viewport = section.querySelector('.facilities__viewport');
+    const track = section.querySelector('[data-facilities-track]');
+    return {
+      start: window.scrollY + section.getBoundingClientRect().top,
+      distance: track.scrollWidth - viewport.clientWidth,
+      tail: window.innerHeight * 0.24,
+    };
+  });
+  await page.evaluate((end) => window.scrollTo(0, end), facRange.start + facRange.distance + facRange.tail);
+  await page.waitForTimeout(100);
+  const facLast = await page.evaluate(() => {
+    const section = document.getElementById('facilities');
+    const cta = section.querySelector('[data-facilities-track]').lastElementChild.getBoundingClientRect();
+    const viewport = section.querySelector('.facilities__viewport').getBoundingClientRect();
+    const pin = section.querySelector('.facilities__pin').getBoundingClientRect();
+    return {
+      current: document.querySelector('[data-facilities-current]').textContent,
+      ctaInView: cta.left >= viewport.left - 1 && cta.right <= viewport.right + 1,
+      pinTop: Math.round(pin.top),
+      pinHeight: Math.round(pin.height),
+      viewportHeight: window.innerHeight,
+    };
+  });
+  check(
+    'Mobile facilities reaches the CTA before the pin releases',
+    facLast.current === '08' && facLast.ctaInView && Math.abs(facLast.pinTop) <= 2 && Math.abs(facLast.pinHeight - facLast.viewportHeight) <= 2,
+    JSON.stringify(facLast)
+  );
 
   // Tabs on mobile
   await page.evaluate(() => document.getElementById('pg').scrollIntoView());

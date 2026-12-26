@@ -960,7 +960,7 @@
 
           <div class="gallery__grid">
             <div class="gallery__row gallery__row--one">
-              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="A simple, comfortable room" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="A simple, comfortable room" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/room-simple-1300.webp"
@@ -976,7 +976,7 @@
                 </span>
                 <span class="gallery__meta"><span>01</span><span>A simple, comfortable room</span><i>View</i></span>
               </button>
-              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="The plant-filled terrace" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="The plant-filled terrace" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/terrace-800.webp"
@@ -995,7 +995,7 @@
             </div>
 
             <div class="gallery__row gallery__row--two">
-              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="Breakfast and dinner are taken care of" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="Breakfast and dinner are taken care of" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/food-800.webp"
@@ -1011,7 +1011,7 @@
                 </span>
                 <span class="gallery__meta"><span>03</span><span>Breakfast and dinner</span><i>View</i></span>
               </button>
-              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="The wooden homestay room" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="The wooden homestay room" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/homestay-main-1300.webp"
@@ -1030,7 +1030,7 @@
             </div>
 
             <div class="gallery__row gallery__row--three">
-              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="Doon valley views" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--wide" type="button" data-lightbox data-caption="Doon valley views" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/mountains-1300.webp"
@@ -1046,7 +1046,7 @@
                 </span>
                 <span class="gallery__meta"><span>05</span><span>Doon valley views</span><i>View</i></span>
               </button>
-              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="Cedar walks in Dehradun" data-cursor="view" data-reveal>
+              <button class="gallery__item gallery__item--tall" type="button" data-lightbox data-caption="Cedar walks in Dehradun" data-reveal>
                 <span class="img-frame">
                   <img
                     src="/images/forest-800.webp"
@@ -1452,10 +1452,13 @@
       </div>
     </div>
 
-    <!-- Custom cursor -->
-    <div class="cursor" aria-hidden="true" data-cursor-root>
-      <div class="cursor__ring"><span class="cursor__label">View</span></div>
-      <div class="cursor__dot"></div>
+    <div class="cursor" data-cursor-root aria-hidden="true">
+      <span class="cursor__ring" data-cursor-ring>
+        <span class="cursor__core" data-cursor-scale>
+          <span class="cursor__label" data-cursor-label></span>
+        </span>
+      </span>
+      <span class="cursor__dot" data-cursor-dot></span>
     </div>
 
     <script type="module" src="/src/main.js"></script>

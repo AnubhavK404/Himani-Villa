@@ -1006,7 +1006,7 @@ p {
 }
 
 /* ==========================================================================
-   Floating WhatsApp + custom cursor
+   Floating WhatsApp
    ========================================================================== */
 .wa-fab {
   position: fixed;
@@ -1053,19 +1053,26 @@ p {
   stroke-linejoin: round;
 }
 
+/* Custom cursor ----------------------------------------------------------- */
 .cursor {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
   .cursor {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 400;
-    pointer-events: none;
+    z-index: 800;
     display: block;
-    mix-blend-mode: normal;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .cursor__ring,
@@ -1078,56 +1085,91 @@ p {
   }
 
   .cursor__ring {
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--brick);
-    display: grid;
-    place-items: center;
-    transition: width 0.4s var(--ease), height 0.4s var(--ease), background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+  }
+
+  .cursor__ring::before {
+    position: absolute;
+    inset: -7px;
+    border: 1px solid rgba(216, 122, 139, 0.42);
+    border-radius: 50%;
+    content: '';
+    transition: border-color 0.28s var(--ease);
   }
 
   .cursor__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 4px;
     height: 4px;
+    border-radius: 50%;
     background: var(--brick);
-    transition: opacity 0.3s var(--ease), background-color 0.3s var(--ease);
+    transform: translate(-50%, -50%);
+    transition: width 0.25s var(--ease), height 0.25s var(--ease);
+  }
+
+  .cursor__core {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--wine);
+    border-radius: 50%;
+    background: rgba(253, 237, 240, 0.18);
+    color: var(--forest-deep);
+    transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
   }
 
   .cursor__label {
-    font-family: var(--font-body);
-    font-size: 9px;
+    color: inherit;
+    font-size: 8px;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.13em;
+    line-height: 1;
     text-transform: uppercase;
-    color: var(--cream);
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
   }
 
-  .cursor.is-hover .cursor__ring {
-    width: 58px;
-    height: 58px;
-    background: rgba(216, 122, 139, 0.12);
-    border-color: var(--wine);
+  .cursor.is-hover .cursor__core {
+    border-color: var(--forest);
+    background: rgba(219, 230, 220, 0.82);
   }
 
-  .cursor.is-view .cursor__ring {
-    width: 86px;
-    height: 86px;
-    background: var(--forest-deep);
+  .cursor.is-hover .cursor__ring::before {
+    border-color: rgba(53, 83, 66, 0.3);
+  }
+
+  .cursor.is-view .cursor__core {
     border-color: var(--forest-deep);
+    background: var(--forest-deep);
+    color: var(--paper);
   }
 
-  .cursor.is-view .cursor__label {
-    opacity: 1;
-    transform: scale(1);
+  .cursor.is-view .cursor__ring::before {
+    border-color: var(--rose-soft);
   }
 
-  .cursor.is-view .cursor__dot {
-    opacity: 0;
+  .cursor.is-pressed .cursor__ring::before {
+    border-color: var(--rose);
+  }
+
+  .cursor.is-hover .cursor__dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .cursor.is-pressed .cursor__core {
+    border-color: var(--wine);
+    background: var(--wine);
+    color: var(--paper);
   }
 }
+
 
 /* ==========================================================================
    Lightbox

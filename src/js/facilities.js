@@ -2,9 +2,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /**
- * Facilities gallery: pinned horizontal scroll on desktop (driven by
- * ScrollTrigger scrub) and a native swipe carousel on smaller screens or
- * when the visitor prefers reduced motion.
+ * Facilities gallery: the track is pinned and driven horizontally by vertical
+ * scroll with a scrubbed ScrollTrigger on every screen size, phones included.
+ * Visitors who prefer reduced motion get a plain native horizontal scroll.
  */
 export function initFacilities(reduced) {
   const section = document.querySelector('[data-facilities]');
@@ -57,45 +57,41 @@ export function initFacilities(reduced) {
     return;
   }
 
-  const mm = gsap.matchMedia();
+  viewport.scrollLeft = 0;
+  setHint('Scroll to explore');
+  gsap.set(progress, { scaleX: 0 });
+  if (currentEl) currentEl.textContent = '01';
 
-  mm.add('(min-width: 901px)', () => {
-    viewport.scrollLeft = 0;
-    setHint('Scroll to explore');
-    gsap.set(progress, { scaleX: 0 });
-    if (currentEl) currentEl.textContent = '01';
+  const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+  // Phones need a little less breathing room after the last card settles.
+  const getTail = () => window.innerHeight * (window.matchMedia('(max-width: 900px)').matches ? 0.24 : 0.42);
 
-    const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-
-    const tween = gsap.to(track, {
-      x: () => -getDistance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${getDistance() + window.innerHeight * 0.42}`,
-        pin: pin,
-        scrub: 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          gsap.set(progress, { scaleX: p });
-          if (currentEl) {
-            const index = Math.min(total, Math.floor(p * total) + 1);
-            currentEl.textContent = String(index).padStart(2, '0');
-          }
-        },
+  const tween = gsap.to(track, {
+    x: () => -getDistance(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: () => `+=${getDistance() + getTail()}`,
+      pin: pin,
+      scrub: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const p = self.progress;
+        gsap.set(progress, { scaleX: p });
+        if (currentEl) {
+          const index = Math.min(total, Math.floor(p * total) + 1);
+          currentEl.textContent = String(index).padStart(2, '0');
+        }
       },
-    });
-
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-      gsap.set(track, { clearProps: 'transform' });
-      gsap.set(progress, { clearProps: 'transform' });
-    };
+    },
   });
 
-  mm.add('(max-width: 900px)', () => enableNative());
+  return () => {
+    tween.scrollTrigger?.kill();
+    tween.kill();
+    gsap.set(track, { clearProps: 'transform' });
+    gsap.set(progress, { clearProps: 'transform' });
+  };
 }

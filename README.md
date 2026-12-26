@@ -40,7 +40,7 @@ src/
     reveals.js             Fade-ups, SplitText line masks, parallax, counters, footer wordmark
     why.js                 Pinned visual swap for the "Why Himani Villa" list
     stay.js                PG Double / Triple tabs with keyboard support
-    facilities.js          Pinned horizontal facilities track (desktop) and swipe carousel (mobile)
+    facilities.js          Pinned horizontal facilities track; native scroll for reduced motion
     gallery.js             Accessible lightbox with keyboard, swipe and focus return
     faq.js                 Single-open accordion
     cookies.js             Session cookie notice and footer cookie settings
