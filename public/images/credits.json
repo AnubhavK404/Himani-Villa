@@ -1,0 +1,98 @@
+[
+  {
+    "key": "room-double",
+    "pexelsId": "20396077",
+    "credit": "Vishal Saini",
+    "alt": "A simple twin-bed room with warm sunlight through a window",
+    "source": "https://www.pexels.com/photo/20396077/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "room-triple",
+    "pexelsId": "36816994",
+    "credit": "Peter Vang",
+    "alt": "A clean, simple room with wooden floors, a bed and a bookshelf",
+    "source": "https://www.pexels.com/photo/36816994/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "room-simple",
+    "pexelsId": "35430089",
+    "credit": "Peter Vang",
+    "alt": "A modest bedroom with a wooden bed and a bright window",
+    "source": "https://www.pexels.com/photo/35430089/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "room-warm",
+    "pexelsId": "36195703",
+    "credit": "New Leaf Designs",
+    "alt": "A warm bedroom with a wooden bed and window light",
+    "source": "https://www.pexels.com/photo/36195703/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "homestay-main",
+    "pexelsId": "23325566",
+    "credit": "Forest Hills at Tala",
+    "alt": "A cosy wooden homestay room looking out to forest",
+    "source": "https://www.pexels.com/photo/23325566/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "homestay-detail",
+    "pexelsId": "31925619",
+    "credit": "Fahad Puthawala",
+    "alt": "A warm bed with a patterned window behind it",
+    "source": "https://www.pexels.com/photo/31925619/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "terrace",
+    "pexelsId": "25489348",
+    "credit": "Brunxs",
+    "alt": "A plant-filled terrace with a table and chairs",
+    "source": "https://www.pexels.com/photo/25489348/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "terrace-view",
+    "pexelsId": "15020639",
+    "credit": "Felipe Pelaquim",
+    "alt": "A quiet balcony framed by trees and forest views",
+    "source": "https://www.pexels.com/photo/15020639/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "food",
+    "pexelsId": "35008222",
+    "credit": "Rajani33",
+    "alt": "A simple home-style Indian thali with roti, dal and vegetables",
+    "source": "https://www.pexels.com/photo/35008222/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "mountains",
+    "pexelsId": "11124347",
+    "credit": "Saint Rambo",
+    "alt": "Clouds drifting over the Himalayan foothills in Dehradun",
+    "source": "https://www.pexels.com/photo/11124347/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "hills",
+    "pexelsId": "32074585",
+    "credit": "Anushka Sharma",
+    "alt": "Green hills and valleys in Uttarakhand seen from above",
+    "source": "https://www.pexels.com/photo/32074585/",
+    "license": "Pexels License"
+  },
+  {
+    "key": "forest",
+    "pexelsId": "33720068",
+    "credit": "Golden Jojo",
+    "alt": "Tall cedar trees in a Dehradun forest",
+    "source": "https://www.pexels.com/photo/33720068/",
+    "license": "Pexels License"
+  }
+]
