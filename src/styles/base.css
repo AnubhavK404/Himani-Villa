@@ -33,6 +33,7 @@
   --pad: clamp(20px, 4.2vw, 68px);
   --section-y: clamp(86px, 10vw, 164px);
   --header-h: 82px;
+  --header-scrolled: 68px;
   --max: 1520px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -709,7 +710,7 @@ p {
 }
 
 .site-header.is-scrolled .site-header__inner {
-  height: 68px;
+  height: var(--header-scrolled);
 }
 
 .site-header__nav {
@@ -945,6 +946,8 @@ p {
   flex: 1;
   padding: calc(var(--header-h) + 28px) var(--pad) 30px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-menu__nav {
@@ -1006,6 +1009,134 @@ p {
 }
 
 /* ==========================================================================
+   Section transition veil
+   ========================================================================== */
+.nav-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 720;
+  display: flex;
+  overflow: hidden;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 65% 60% at 88% 8%, rgba(117, 63, 73, 0.62) 0%, rgba(117, 63, 73, 0) 68%),
+    radial-gradient(ellipse 55% 50% at 0% 100%, rgba(53, 83, 66, 0.9) 0%, rgba(53, 83, 66, 0) 72%),
+    var(--forest-deep);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+.nav-veil.is-active {
+  pointer-events: auto;
+}
+
+.nav-veil__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.nav-veil__art circle,
+.nav-veil__art path {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.42;
+}
+
+.nav-veil__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--header-h) + 14px) var(--pad) clamp(22px, 4.5vh, 44px);
+}
+
+.nav-veil__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+}
+
+.nav-veil__eyebrow i {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.nav-veil__title {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vh, 20px);
+  margin: auto 0;
+}
+
+.nav-veil__num {
+  font-size: clamp(0.68rem, 0.9vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  color: var(--rose);
+}
+
+.nav-veil__name-mask {
+  overflow: clip;
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.nav-veil__name {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 11.5vw, 9rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  will-change: transform;
+}
+
+.nav-veil__rule {
+  height: 1px;
+  margin-top: clamp(16px, 3.5vh, 34px);
+  background: rgba(253, 237, 240, 0.18);
+  overflow: hidden;
+}
+
+.nav-veil__rule span {
+  display: block;
+  height: 100%;
+  background: var(--rose);
+  transform-origin: left center;
+}
+
+.nav-veil__foot {
+  margin-top: 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(253, 237, 240, 0.58);
+}
+
+/* ==========================================================================
    Floating WhatsApp
    ========================================================================== */
 .wa-fab {
@@ -1052,124 +1183,6 @@ p {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* Custom cursor ----------------------------------------------------------- */
-.cursor {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-
-  .cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 800;
-    display: block;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .cursor__ring,
-  .cursor__dot {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .cursor__ring {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 40px;
-    height: 40px;
-    transform: translate(-50%, -50%);
-  }
-
-  .cursor__ring::before {
-    position: absolute;
-    inset: -7px;
-    border: 1px solid rgba(216, 122, 139, 0.42);
-    border-radius: 50%;
-    content: '';
-    transition: border-color 0.28s var(--ease);
-  }
-
-  .cursor__dot {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--brick);
-    transform: translate(-50%, -50%);
-    transition: width 0.25s var(--ease), height 0.25s var(--ease);
-  }
-
-  .cursor__core {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    border: 1px solid var(--wine);
-    border-radius: 50%;
-    background: rgba(253, 237, 240, 0.18);
-    color: var(--forest-deep);
-    transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
-  }
-
-  .cursor__label {
-    color: inherit;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .cursor.is-hover .cursor__core {
-    border-color: var(--forest);
-    background: rgba(219, 230, 220, 0.82);
-  }
-
-  .cursor.is-hover .cursor__ring::before {
-    border-color: rgba(53, 83, 66, 0.3);
-  }
-
-  .cursor.is-view .cursor__core {
-    border-color: var(--forest-deep);
-    background: var(--forest-deep);
-    color: var(--paper);
-  }
-
-  .cursor.is-view .cursor__ring::before {
-    border-color: var(--rose-soft);
-  }
-
-  .cursor.is-pressed .cursor__ring::before {
-    border-color: var(--rose);
-  }
-
-  .cursor.is-hover .cursor__dot {
-    width: 5px;
-    height: 5px;
-  }
-
-  .cursor.is-pressed .cursor__core {
-    border-color: var(--wine);
-    background: var(--wine);
-    color: var(--paper);
-  }
-}
-
 
 /* ==========================================================================
    Lightbox

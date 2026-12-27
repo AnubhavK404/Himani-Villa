@@ -72,28 +72,26 @@ export function initReveals(reduced) {
     );
   });
 
-  /* Collage figures drift at slightly different depths on desktop ---------- */
-  const desktop = window.matchMedia('(min-width: 961px)').matches;
-  if (desktop) {
-    gsap.utils.toArray('[data-parallax-wrap]').forEach((el, i) => {
-      const distance = i % 2 === 0 ? 20 : 14;
-      gsap.fromTo(
-        el,
-        { y: distance },
-        {
-          y: -distance,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el.closest('section') || el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    });
-  }
+  /* Collage figures drift at slightly different depths on every screen ------ */
+  const compact = window.matchMedia('(max-width: 900px)').matches;
+  gsap.utils.toArray('[data-parallax-wrap]').forEach((el, i) => {
+    const distance = (i % 2 === 0 ? 20 : 14) * (compact ? 0.55 : 1);
+    gsap.fromTo(
+      el,
+      { y: distance },
+      {
+        y: -distance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.closest('section') || el,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  });
 
   /* Number counters ------------------------------------------------------- */
   gsap.utils.toArray('[data-count]').forEach((el) => {

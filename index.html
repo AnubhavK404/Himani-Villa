@@ -108,7 +108,7 @@
           <circle cx="294" cy="82" r="46" />
         </svg>
       </div>
-      <div class="mobile-menu__inner">
+      <div class="mobile-menu__inner" data-lenis-prevent>
         <p class="eyebrow eyebrow--light">Explore Himani Villa</p>
         <nav class="mobile-menu__nav" aria-label="Mobile">
           <a href="#about"><span>01</span>The Stay</a>
@@ -1394,7 +1394,7 @@
     </footer>
 
     <!-- Cookie notice -->
-    <aside class="cookie-panel" data-cookie-panel role="dialog" aria-labelledby="cookie-title" aria-modal="false" hidden>
+    <aside class="cookie-panel" data-cookie-panel data-lenis-prevent role="dialog" aria-labelledby="cookie-title" aria-modal="false" hidden>
       <span class="cookie-panel__eyebrow">Your privacy</span>
       <h2 id="cookie-title">Cookies, simply explained.</h2>
       <p>We use one essential session cookie to remember that you have seen this notice. It expires when you close your browser. We do not use analytics or advertising cookies.</p>
@@ -1451,16 +1451,6 @@
         </button>
       </div>
     </div>
-
-    <div class="cursor" data-cursor-root aria-hidden="true">
-      <span class="cursor__ring" data-cursor-ring>
-        <span class="cursor__core" data-cursor-scale>
-          <span class="cursor__label" data-cursor-label></span>
-        </span>
-      </span>
-      <span class="cursor__dot" data-cursor-dot></span>
-    </div>
-
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

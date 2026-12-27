@@ -24,6 +24,7 @@ import { initSmoothScroll } from './js/smooth.js';
 import { initHero } from './js/hero.js';
 import { runPreloader } from './js/preloader.js';
 import { initNav } from './js/nav.js';
+import { initTransitions } from './js/transition.js';
 import { initReveals } from './js/reveals.js';
 import { initWhy } from './js/why.js';
 import { initStay } from './js/stay.js';
@@ -31,7 +32,7 @@ import { initFacilities } from './js/facilities.js';
 import { initGallery } from './js/gallery.js';
 import { initFaq } from './js/faq.js';
 import { initCookies } from './js/cookies.js';
-import { initTicker, initMagnets, initCursor } from './js/interactions.js';
+import { initTicker, initMagnets } from './js/interactions.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -52,7 +53,8 @@ async function boot() {
   hero.play();
 
   try {
-    initNav({ lenis, reduced });
+    const nav = initNav({ lenis, reduced });
+    initTransitions({ lenis, reduced, closeMenu: nav?.closeMenu });
     initReveals(reduced);
     initWhy(reduced);
     initStay(reduced);
@@ -61,7 +63,6 @@ async function boot() {
     initFaq();
     initTicker(reduced);
     initMagnets(reduced);
-    initCursor(reduced);
   } catch (error) {
     // Keep the page fully usable even if an optional flourish fails.
     console.error('Himani Villa init warning:', error);

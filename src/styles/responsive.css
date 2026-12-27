@@ -76,17 +76,40 @@
     display: block;
   }
 
+  /* The sticky visual swap runs on phones and tablets too: the photo pins
+     below the header while the list scrolls up behind it. */
   .why__sticky {
-    display: none;
+    position: sticky;
+    top: var(--header-scrolled);
+    z-index: 4;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    gap: 9px;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    background: var(--paper-soft);
+  }
+
+  .why__visuals {
+    flex: none;
+    height: clamp(220px, 40svh, 380px);
+  }
+
+  .why__caption {
+    padding-inline: 2px;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
   }
 
   .why-item {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    align-items: center;
-    gap: clamp(22px, 4vw, 40px);
-    padding: clamp(34px, 5vw, 52px) 0;
+    min-height: 44svh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    padding: clamp(26px, 4.5vw, 40px) 0;
   }
 
   .why-item__inner {
@@ -100,19 +123,7 @@
   }
 
   .why-item__media {
-    display: block;
-    margin: 0;
-    aspect-ratio: 4 / 3.2;
-    overflow: hidden;
-    border-radius: 2px;
-    background: var(--paper-deep);
-    box-shadow: 0 24px 44px -30px rgba(32, 50, 40, 0.42);
-  }
-
-  .why-item__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    display: none;
   }
 
   .pg__stage {
@@ -301,7 +312,7 @@
   }
 
   .facilities__title-row h2 {
-    max-width: 16ch;
+    max-width: 20ch;
   }
 
   .facilities__title-row p {
@@ -374,11 +385,12 @@
 @media (max-width: 640px) {
   :root {
     --header-h: 72px;
+    --header-scrolled: 62px;
     --section-y: 82px;
   }
 
   .site-header.is-scrolled .site-header__inner {
-    height: 62px;
+    height: var(--header-scrolled);
   }
 
   .brand__name {
@@ -604,23 +616,22 @@
     margin-bottom: 34px;
   }
 
+  .why__visuals {
+    height: clamp(210px, 38svh, 330px);
+  }
+
   .why-item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding: 34px 0;
+    padding: 26px 0 30px;
   }
 
   .why-item h3 {
-    margin-top: 18px;
-    font-size: clamp(2rem, 9vw, 2.55rem);
+    margin-top: 16px;
+    font-size: clamp(1.95rem, 8.8vw, 2.5rem);
   }
 
   .why-item p {
-    font-size: 14px;
-  }
-
-  .why-item__media {
-    aspect-ratio: 4 / 3.05;
+    font-size: 13.5px;
+    line-height: 1.7;
   }
 
   /* PG ---------------------------------------------------------------- */
@@ -1210,6 +1221,221 @@
   .facility__icon {
     width: 94px;
   }
+
+  /* Keep the final CTA card's copy, button and padding inside the shorter card. */
+  .facility__inner {
+    padding: 20px 20px 22px;
+  }
+
+  .facility--cta .facility__cta {
+    padding-top: 8px;
+  }
+
+  .facility__cta h3 {
+    font-size: clamp(2rem, 2.9vw, 2.9rem);
+  }
+
+  .facility__cta p {
+    margin-top: 10px;
+  }
+
+  .facility--cta .btn {
+    margin-top: 16px;
+  }
+}
+
+/* Very short desktop viewports (for example a 1366x600 or 1024x600 browser
+   window): the pin drops its 620px floor so it can never exceed the viewport,
+   and the heading, cards and footer compact together. */
+@media (min-width: 901px) and (max-height: 660px) {
+  .facilities__pin {
+    min-height: 0;
+    padding-top: 64px;
+    padding-bottom: 14px;
+  }
+
+  .facilities__head .section-meta {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+  }
+
+  .facilities__title-row h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  }
+
+  .facilities__viewport {
+    margin-top: 10px;
+  }
+
+  .facility {
+    height: clamp(270px, calc(100svh - 242px), 400px);
+  }
+
+  .facilities__foot {
+    margin-top: 10px;
+  }
+
+  .facility__icon {
+    width: 76px;
+    margin-top: 10px;
+  }
+}
+
+/* Short landscape-shaped viewports (landscape phones, small tablet windows
+   and very short desktop windows): there is too little vertical room for a
+   fixed card height, so the pinned card flexes to fill the space between the
+   heading and the footer and its inner content compacts to match. The CTA
+   keeps its heading and button; its paragraph is hidden here so the button is
+   never clipped. */
+@media (max-height: 560px), (min-width: 641px) and (max-width: 900px) and (max-height: 660px) {
+  .facilities__pin {
+    padding: calc(var(--header-h) + 4px) 0 6px;
+  }
+
+  .facilities__head .section-meta {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+
+  .facilities__title-row h2 {
+    font-size: clamp(1.35rem, 4.4vh, 1.8rem);
+  }
+
+  .facilities__title-row p {
+    display: none;
+  }
+
+  .facilities__viewport {
+    flex: 1 1 auto;
+    align-items: stretch;
+    min-height: 0;
+    margin-top: 6px;
+  }
+
+  .facilities__track {
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .facility {
+    height: auto;
+  }
+
+  .facilities__foot {
+    margin-top: 6px;
+  }
+
+  .facility__inner {
+    padding: 12px 14px;
+  }
+
+  .facility__top {
+    font-size: 8px;
+  }
+
+  .facility__icon {
+    flex: none;
+    width: 54px;
+    margin: 6px 0 auto auto;
+  }
+
+  .facility__body h3 {
+    font-size: clamp(1.25rem, 5.6vh, 1.6rem);
+  }
+
+  .facility__body p {
+    margin-top: 6px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .facility--cta .facility__cta {
+    padding-top: 4px;
+  }
+
+  .facility__cta h3 {
+    font-size: clamp(1.45rem, 6vh, 1.9rem);
+  }
+
+  .facility--cta .facility__cta p {
+    display: none;
+  }
+
+  .facility--cta .btn {
+    margin-top: 10px;
+  }
+}
+
+/* Section veil on phones: slightly smaller name, quieter artwork ------------- */
+@media (max-width: 640px) {
+  .nav-veil__inner {
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: 26px;
+  }
+
+  .nav-veil__name {
+    font-size: clamp(2.3rem, 10.8vw, 3.9rem);
+  }
+
+  .nav-veil__art {
+    opacity: 0.38;
+  }
+}
+
+/* Short or landscape viewports: compact the mobile menu so every link fits
+   sooner. The panel itself always scrolls natively (data-lenis-prevent). */
+@media (max-width: 1120px) and (max-height: 820px) {
+  .mobile-menu__inner {
+    padding-top: calc(var(--header-h) + 14px);
+    padding-bottom: 20px;
+  }
+
+  .mobile-menu__nav {
+    margin-top: 12px;
+  }
+
+  .mobile-menu__nav a {
+    padding: 8px 0;
+    font-size: clamp(1.6rem, 5.2vh, 2.8rem);
+  }
+
+  .mobile-menu__footer {
+    padding-top: 22px;
+    gap: 14px;
+  }
+}
+
+/* Landscape phones: the sticky photo would crowd the list, so fall back to
+   the inline image beside each point (still animated as a list reveal). */
+@media (max-width: 960px) and (max-height: 560px) {
+  .why__sticky {
+    display: none;
+  }
+
+  .why-item {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .why-item__media {
+    display: block;
+    margin: 0;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--paper-deep);
+    box-shadow: 0 24px 44px -30px rgba(32, 50, 40, 0.42);
+  }
+
+  .why-item__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 /* Reduced motion ----------------------------------------------------------- */
@@ -1224,10 +1450,6 @@
   }
 
   .preloader {
-    display: none !important;
-  }
-
-  .cursor {
     display: none !important;
   }
 
@@ -1253,5 +1475,38 @@
 
   .ticker__track {
     transform: none !important;
+  }
+}
+
+/* Reduced motion on phones and tablets: no sticky swap. Show every point with
+   its own photo in a plain vertical list, matching the pre-pin fallback. */
+@media (prefers-reduced-motion: reduce) and (max-width: 960px) {
+  .why__sticky {
+    display: none;
+  }
+
+  .why-item {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 20px;
+    padding: 34px 0;
+  }
+
+  .why-item__media {
+    display: block;
+    margin: 0;
+    aspect-ratio: 4 / 3.2;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--paper-deep);
+    box-shadow: 0 24px 44px -30px rgba(32, 50, 40, 0.42);
+  }
+
+  .why-item__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }

@@ -2,10 +2,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /**
- * "Why Himani Villa" list: on desktop the left visual stays pinned while the
- * image and caption swap as each point scrolls through the middle of the
- * viewport. On smaller screens the visuals are inline with every point, so the
- * choreography is skipped.
+ * "Why Himani Villa" list: the visual stays pinned while the image and caption
+ * swap as each point scrolls through the viewport. On larger screens the visual
+ * sits beside the list, on phones it sticks under the header and the list
+ * scrolls up behind it. The same trigger logic runs on every screen size.
  */
 export function initWhy(reduced) {
   const root = document.querySelector('[data-why]');
@@ -41,8 +41,6 @@ export function initWhy(reduced) {
     }
   }
 
-  const mm = gsap.matchMedia();
-
   // Hidden visuals use lazy loading, so nudge the browser to fetch them as the
   // section approaches. That way each swap lands on a decoded photo.
   function prefetchVisuals() {
@@ -54,14 +52,26 @@ export function initWhy(reduced) {
   ScrollTrigger.create({ trigger: root, start: 'top 170%', once: true, onEnter: prefetchVisuals });
   if (root.getBoundingClientRect().top < window.innerHeight * 1.8) prefetchVisuals();
 
-  mm.add('(min-width: 961px)', () => {
+  const mm = gsap.matchMedia();
+
+  const setup = (threshold) => {
+    // If the visitor prefers reduced motion, show every point without swapping.
+    if (reduced) {
+      items.forEach((item) => item.classList.add('is-active'));
+      visuals.forEach((visual, i) => visual.classList.toggle('is-active', i === 0));
+      return () => {
+        items.forEach((item) => item.classList.remove('is-active'));
+        visuals.forEach((visual, i) => visual.classList.toggle('is-active', i === 0));
+      };
+    }
+
     setActive(0);
 
     const triggers = items.map((item, i) =>
       ScrollTrigger.create({
         trigger: item,
-        start: 'top 58%',
-        end: 'bottom 58%',
+        start: `top ${threshold}%`,
+        end: `bottom ${threshold}%`,
         onToggle: (self) => {
           if (self.isActive) setActive(i);
         },
@@ -76,5 +86,11 @@ export function initWhy(reduced) {
       if (indexEl) indexEl.textContent = '01';
       if (captionEl) captionEl.textContent = items[0].dataset.caption || '';
     };
-  });
+  };
+
+  // Desktop: the visual is a column beside the list, the trigger sits mid-viewport.
+  mm.add('(min-width: 961px)', () => setup(58));
+  // Phones and tablets: the visual sticks to the top, so points activate once
+  // they reach the reading area just below it.
+  mm.add('(max-width: 960px)', () => setup(66));
 }

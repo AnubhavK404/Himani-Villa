@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
 
 const out = 'C:/Users/ASUS/AppData/Local/Temp/opencode/himani-shots';
+const URL = process.env.QA_URL || 'http://127.0.0.1:5173/';
 await mkdir(out, { recursive: true });
 
 const browser = await chromium.launch({
@@ -19,7 +20,7 @@ async function makePage(options) {
     if (m.type() === 'error' || m.type() === 'warning') logs.push(`[${options.viewport.width}] ${m.type()}: ${m.text()}`);
   });
   page.on('pageerror', (e) => logs.push(`[${options.viewport.width}] PAGEERROR: ${e.message}`));
-  await page.goto('http://127.0.0.1:5173/', { waitUntil: 'domcontentloaded' });
+  await page.goto(URL, { waitUntil: 'domcontentloaded' });
   return { ctx, page };
 }
 
@@ -45,7 +46,10 @@ const shot = async (page, name) => {
   const { ctx, page } = await makePage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   await page.waitForTimeout(650);
   await shot(page, 'd00-preloader');
-  await page.waitForTimeout(3800);
+  await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 20000 });
+  await page.waitForTimeout(700);
+  await page.locator('[data-cookie-accept]').click().catch(() => {});
+  await page.waitForTimeout(500);
   await shot(page, 'd01-hero');
   console.log(
     'desktop brand',
@@ -176,7 +180,10 @@ const shot = async (page, name) => {
     isMobile: true,
     hasTouch: true,
   });
-  await page.waitForTimeout(4400);
+  await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 20000 });
+  await page.waitForTimeout(900);
+  await page.locator('[data-cookie-accept]').click().catch(() => {});
+  await page.waitForTimeout(300);
   await shot(page, 'm01-hero');
   console.log(
     'mobile brand',
@@ -207,7 +214,10 @@ const shot = async (page, name) => {
   await shot(page, 'm03-menu');
 
   await page.click('.mobile-menu__nav a[href="#pg"]');
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(300);
+  await shot(page, 'm03b-menu-curtain');
+  await page.waitForFunction(() => !document.documentElement.classList.contains('is-navigating'), null, { timeout: 6000 });
+  await page.waitForTimeout(800);
   await shot(page, 'm04-pg');
 
   await jump(page, '#about');
@@ -221,6 +231,10 @@ const shot = async (page, name) => {
   await shot(page, 'm08-why');
   await jump(page, '#why', 560);
   await shot(page, 'm09-why-item');
+  await jump(page, '#why', 1050);
+  await shot(page, 'm09b-why-item3');
+  await jump(page, '#why', 1500);
+  await shot(page, 'm09c-why-item4');
 
   await jump(page, '#pg');
   await shot(page, 'm10-pg');
@@ -240,12 +254,10 @@ const shot = async (page, name) => {
 
   await jump(page, '#facilities');
   await shot(page, 'm16-facilities');
-  await page.evaluate(() => {
-    const v = document.querySelector('.facilities__viewport');
-    v.scrollLeft = v.scrollWidth * 0.55;
-  });
-  await page.waitForTimeout(700);
-  await shot(page, 'm17-facilities-swipe');
+  await jump(page, '#facilities', 900);
+  await shot(page, 'm17-facilities-mid');
+  await jump(page, '#facilities', 1800);
+  await shot(page, 'm17b-facilities-late');
 
   await jump(page, '#gallery');
   await shot(page, 'm18-gallery');
@@ -276,7 +288,10 @@ const shot = async (page, name) => {
 /* ------------------------------------------------------------------ tablet */
 {
   const { ctx, page } = await makePage({ viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1 });
-  await page.waitForTimeout(4400);
+  await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 20000 });
+  await page.waitForTimeout(900);
+  await page.locator('[data-cookie-accept]').click().catch(() => {});
+  await page.waitForTimeout(300);
   await shot(page, 't01-hero');
   await jump(page, '#about');
   await shot(page, 't02-ethos');
@@ -294,6 +309,8 @@ const shot = async (page, name) => {
   await shot(page, 't08-homestay-rates');
   await jump(page, '#facilities');
   await shot(page, 't09-facilities');
+  await jump(page, '#facilities', 1100);
+  await shot(page, 't09b-facilities-mid');
   await jump(page, '#gallery');
   await shot(page, 't10-gallery');
   await jump(page, '#location');
@@ -316,6 +333,8 @@ const shot = async (page, name) => {
     reducedMotion: 'reduce',
   });
   await page.waitForTimeout(1200);
+  await page.locator('[data-cookie-accept]').click().catch(() => {});
+  await page.waitForTimeout(200);
   await shot(page, 'r01-hero');
   await jump(page, '#facilities');
   await shot(page, 'r02-facilities');

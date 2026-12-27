@@ -36,20 +36,21 @@ src/
     whatsapp.js            Fills every [data-whatsapp] link from config
     preloader.js           Line-art preloader, counter, curtain exit
     hero.js                Hero word reveal, art line drawing, scroll depth
-    nav.js                 Sticky header, scroll progress, active link, mobile menu, anchor scrolling
+    nav.js                 Sticky header, scroll progress, active link, scrollable mobile menu
+    transition.js          Branded curtain entrance played by every in-page navigation link
     reveals.js             Fade-ups, SplitText line masks, parallax, counters, footer wordmark
-    why.js                 Pinned visual swap for the "Why Himani Villa" list
+    why.js                 Pinned visual swap for the "Why Himani Villa" list (desktop, tablet, phone)
     stay.js                PG Double / Triple tabs with keyboard support
-    facilities.js          Pinned horizontal facilities track; native scroll for reduced motion
+    facilities.js          Pinned horizontal facilities track on all screens; native scroll for reduced motion
     gallery.js             Accessible lightbox with keyboard, swipe and focus return
     faq.js                 Single-open accordion
     cookies.js             Session cookie notice and footer cookie settings
-    interactions.js        Scroll-velocity ticker, magnetic buttons, custom cursor
+    interactions.js        Scroll-velocity ticker and magnetic buttons
     images.js              Blur-up placeholders and image fade-in
     smooth.js              Lenis wired into the GSAP ticker
     image-manifest.js      Generated blur-up data (do not edit by hand)
   styles/
-    base.css               Tokens, reset, typography, header, menu, preloader, lightbox, cursor
+    base.css               Tokens, reset, typography, header, menu, preloader, section veil, lightbox
     sections.css           Hero, ticker, about, why, PG
     sections-b.css         Homestay, facilities, gallery, location, FAQ, CTA, footer
     responsive.css         Breakpoints and prefers-reduced-motion rules
@@ -80,7 +81,9 @@ This regenerates the WebP variants, `public/images/credits.json` and `src/js/ima
 
 ## Motion and accessibility
 
-- Lenis inertial scrolling is disabled for visitors who prefer reduced motion, along with the preloader, SplitText line masks, parallax and the pinned horizontal track (which becomes a native swipe carousel).
+- Every in-page navigation link (header, brand, hero, mobile menu, footer, scroll cue) plays a short branded curtain entrance: the veil rises with the destination name, the page jumps behind it, then the veil lifts while the destination heading rises into place and receives focus. Links pressed while the curtain is moving are ignored, and the address hash still updates so the section can be shared.
+- The pinned "Why" photo swap and the pinned horizontal facilities track run on desktop, tablet and phone. The mobile menu panel scrolls natively when its links do not fit on short or landscape screens (`data-lenis-prevent` lets it bypass stopped Lenis).
+- Lenis inertial scrolling is disabled for visitors who prefer reduced motion, along with the preloader, curtain veil, SplitText line masks, parallax and the pinned horizontal track (which becomes a native swipe carousel). On phones and tablets with reduced motion, the "Why" section shows a plain vertical list with each point's own photo instead of a sticky swap.
 - Tabs, accordion, mobile menu and lightbox support keyboard use, visible focus states and focus return.
 - The cookie notice stores only a first-party session cookie; reopen its details or clear the saved choice from the footer's Cookie settings.
 - A `<noscript>` block hides the preloader and shows all content when JavaScript is unavailable.

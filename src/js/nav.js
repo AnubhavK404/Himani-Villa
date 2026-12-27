@@ -3,20 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const SECTION_IDS = ['about', 'pg', 'homestay', 'facilities', 'gallery', 'location', 'faq'];
 
-function scrollToTarget(target, { lenis, reduced }) {
-  if (!target) return;
-  const top = target.id === 'home' ? 0 : window.scrollY + target.getBoundingClientRect().top;
-
-  if (lenis && !reduced) {
-    lenis.scrollTo(top, { duration: 1.35 });
-  } else {
-    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-  }
-
-  const base = window.location.pathname + window.location.search;
-  window.history.replaceState(null, '', target.id === 'home' ? base : `#${target.id}`);
-}
-
 export function initNav({ lenis, reduced }) {
   const header = document.querySelector('[data-header]');
   const progressBar = document.querySelector('[data-scroll-progress]');
@@ -69,6 +55,7 @@ export function initNav({ lenis, reduced }) {
   const toggle = document.querySelector('[data-menu-toggle]');
   const toggleLabel = document.querySelector('[data-menu-toggle-label]');
   const menuLinks = menu ? Array.from(menu.querySelectorAll('.mobile-menu__nav a')) : [];
+  const menuInner = menu?.querySelector('.mobile-menu__inner');
   const menuFooter = menu?.querySelector('.mobile-menu__footer');
   const menuEyebrow = menu?.querySelector('.mobile-menu__inner > .eyebrow');
   let menuOpen = false;
@@ -84,6 +71,7 @@ export function initNav({ lenis, reduced }) {
   function openMenu() {
     if (!menu || !toggle || menuOpen) return;
     menuOpen = true;
+    if (menuInner) menuInner.scrollTop = 0;
     setMenuLabel(true);
     menu.setAttribute('aria-hidden', 'false');
     header?.classList.add('is-menu-open');
@@ -123,7 +111,7 @@ export function initNav({ lenis, reduced }) {
     }, reduced ? 0 : 420);
   }
 
-  function closeMenu({ restoreFocus = true } = {}) {
+  function closeMenu({ restoreFocus = true, immediate = false } = {}) {
     if (!menu || !toggle || !menuOpen) return;
     menuOpen = false;
     setMenuLabel(false);
@@ -133,7 +121,7 @@ export function initNav({ lenis, reduced }) {
     lenis?.start();
     menuTl?.kill();
 
-    if (reduced) {
+    if (reduced || immediate) {
       menu.style.visibility = 'hidden';
       menu.style.opacity = '0';
       menu.style.clipPath = 'inset(0% 0% 100% 0%)';
@@ -141,6 +129,14 @@ export function initNav({ lenis, reduced }) {
         link.style.opacity = '';
         link.style.transform = '';
       });
+      if (menuFooter) {
+        menuFooter.style.opacity = '';
+        menuFooter.style.visibility = '';
+      }
+      if (menuEyebrow) {
+        menuEyebrow.style.opacity = '';
+        menuEyebrow.style.visibility = '';
+      }
     } else {
       menuTl = gsap.timeline({
         onComplete: () => {
@@ -187,31 +183,8 @@ export function initNav({ lenis, reduced }) {
     if (e.matches && menuOpen) closeMenu({ restoreFocus: false });
   });
 
-  /* ------------------------------------------------------------------------
-     Smooth anchor navigation (works with Lenis, menu and reduced motion)
-     ---------------------------------------------------------------------- */
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-
-    const href = link.getAttribute('href');
-    if (!href || href.charAt(0) !== '#' || href === '#') return;
-    if (link.classList.contains('skip-link')) return;
-    if (link.closest('[data-lightbox-modal]')) return;
-
-    const target = href.length > 1 ? document.getElementById(href.slice(1)) : null;
-    if (!target) return;
-
-    e.preventDefault();
-    const insideMenu = Boolean(link.closest('[data-mobile-menu]'));
-
-    if (insideMenu) {
-      closeMenu({ restoreFocus: false });
-      if (reduced) scrollToTarget(target, { lenis, reduced });
-      else window.setTimeout(() => scrollToTarget(target, { lenis, reduced }), 140);
-    } else {
-      if (menuOpen) closeMenu({ restoreFocus: false });
-      scrollToTarget(target, { lenis, reduced });
-    }
-  });
+  return {
+    closeMenu,
+    isMenuOpen: () => menuOpen,
+  };
 }
